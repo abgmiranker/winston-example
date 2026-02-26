@@ -1,33 +1,55 @@
 import winston from "winston";
 import { format } from "winston";
+// Quickstart:
+import { basic as logger } from './logger.js';
+logger.log("silly", "127.0.0.1 - there's no place like home");
+logger.log("debug", "127.0.0.1 - there's no place like home");
+logger.log("verbose", "127.0.0.1 - there's no place like home");
+logger.log("info", "127.0.0.1 - there's no place like home", "Look at this object:", {label: "label!",extra: true});
+logger.log("warn", "127.0.0.1 - there's no place like home");
+logger.log("error", "127.0.0.1 - there's no place like home");
+logger.info("127.0.0.1 - there's no place like home");
+logger.warn("127.0.0.1 - there's no place like home");
+logger.error("127.0.0.1 - there's no place like home");
+
+
+
+// Import the advnaced configuration for a large project
+import { createLogger } from './logger.js'
+const loggerB = createLogger('Logger Example'); //Pass the name of the file, module or submodule
+
+loggerB.info(`This is an informational log`);
+loggerB.warn("A warning! ");
+loggerB.error("Uh oh. an eror");
+
 // Example 1
 //
-const loggers = {
-  splat: winston.createLogger({
-    level: "info",
-    format: winston.format.combine(
-      winston.format.splat(),
-      winston.format.simple(),
-    ),
-    transports: [new winston.transports.Console()],
-  }),
-  simple: winston.createLogger({
-    level: "info",
-    format: winston.format.simple(),
-    transports: [new winston.transports.Console()],
-  }),
-};
+// const loggers = {
+//   splat: winston.createLogger({
+//     level: "info",
+//     format: winston.format.combine(
+//       winston.format.splat(),
+//       winston.format.simple(),
+//     ),
+//     transports: [new winston.transports.Console()],
+//   }),
+//   simple: winston.createLogger({
+//     level: "info",
+//     format: winston.format.simple(),
+//     transports: [new winston.transports.Console()],
+//   }),
+// };
 
-const meta = {
-  subject: "Hello, World!",
-  message: "This message is a unique property separate from implicit merging.",
-};
+// const meta = {
+//   subject: "Hello, World!",
+//   message: "This message is a unique property separate from implicit merging.",
+// };
 
-loggers.simple.info("email.message is hidden", meta);
-loggers.simple.info("email.message is hidden %j\n", meta);
+// loggers.simple.info("email.message is hidden", meta);
+// loggers.simple.info("email.message is hidden %j\n", meta);
 
-loggers.splat.info("This is overridden by meta", meta);
-loggers.splat.info("email.message is shown %j", meta);
+// loggers.splat.info("This is overridden by meta", meta);
+// loggers.splat.info("email.message is shown %j", meta);
 
 /**
  * Output:
@@ -112,17 +134,3 @@ logger2.log(
   "splat parameters",
   terr,
 );
-
-//
-// Example 3
-//
-
-logger2.log("silly", "127.0.0.1 - there's no place like home");
-logger2.log("debug", "127.0.0.1 - there's no place like home");
-logger2.log("verbose", "127.0.0.1 - there's no place like home");
-logger2.log("info", "127.0.0.1 - there's no place like home");
-logger2.log("warn", "127.0.0.1 - there's no place like home");
-logger2.log("error", "127.0.0.1 - there's no place like home");
-logger2.info("127.0.0.1 - there's no place like home");
-logger2.warn("127.0.0.1 - there's no place like home");
-logger2.error("127.0.0.1 - there's no place like home");
